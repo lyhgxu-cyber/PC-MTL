@@ -1,14 +1,11 @@
 """
 04_PC_MTL_Train_and_Evaluate.py
-===============================
-Training and evaluation of the Physics-Constrained Multi-Task Learning (PC-MTL) model
-described in Section 2.2 of the manuscript.
 
 Tasks performed
 ---------------
 1. Station-independent 5-fold cross-validation of PC-MTL
    -> produces the "Full PC-MTL" row of Table 1 and Table 2 (mean ± SD R² per target)
-2. Full-model training on the fixed representative split (Section 2.1)
+2. Full-model training on the fixed representative split
    -> produces best_model_full.pth and the target scalers, used by all downstream analyses
 3. Evaluation of the full model on the 3,603-sample independent test set
    -> produces Table S3 (full-model test R² and RMSE)
@@ -22,7 +19,7 @@ Input
 Output
 ------
 ../output/test_stations.npy
-    Station-independent 10% hold-out (116 stations, 3,603 samples).
+    Station-independent 10% hold-out.
 ../output/best_model_full.pth
 ../output/scaler_opt_full.pkl, scaler_drv_full.pkl, scaler_tgt_full.pkl
 ../output/best_model_fold{0..4}.pth
